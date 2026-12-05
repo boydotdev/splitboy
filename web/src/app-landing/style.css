@@ -1,0 +1,446 @@
+:root {
+  color-scheme: dark;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  background: #080f0e;
+  color: #f4f1de;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+  cursor: crosshair;
+}
+#forest {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    #021013aa 0%,
+    #04111518 55%,
+    #080f0e70 100%
+  );
+}
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 40px 20px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(52px, 12vw, 176px);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+  text-shadow: 0 3px 60px #02130b;
+}
+h1 a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.initial {
+  position: relative;
+  display: inline-block;
+  background: inherit;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.character {
+  position: absolute;
+  z-index: 2;
+  width: 1.12em;
+  height: 1.48em;
+  left: -0.22em;
+  top: -1.03em;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 6px #001b1680);
+}
+.character img,
+.character model-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  --poster-color: transparent;
+}
+.character model-viewer {
+  opacity: 0;
+  transition: none;
+}
+.character.loaded model-viewer {
+  opacity: 1;
+}
+.character.loaded img {
+  visibility: hidden;
+}
+@media (max-height: 520px) {
+  main {
+    padding-top: 120px;
+  }
+}
+.download-detail {
+  margin: -18px 0 0;
+  color: #d2e8dc;
+  font-size: 12px;
+  letter-spacing: 0.035em;
+}
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  min-height: 52px;
+  padding: 0 24px;
+  position: relative;
+  border: 1px solid #a5ffe24d;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #123c324d, #03171270);
+  backdrop-filter: blur(8px) saturate(1.15);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  color: #e5fff4;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 6px 30px #00120a38,
+    inset 0 1px #ceffeb1a;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.download:hover:not([aria-disabled="true"]) {
+  background: #164d3e70;
+  transform: translateY(-2px);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #d0ffe2;
+  outline-offset: 7px;
+}
+.motion,
+.sound {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #f4f1de40;
+  border-radius: 50%;
+  background: #081b1280;
+  color: #f4f1de;
+  cursor: pointer;
+}
+.motion[hidden],
+.motion .play,
+.motion[aria-pressed="true"] .pause {
+  display: none;
+}
+.motion[aria-pressed="true"] .play {
+  display: block;
+}
+@media (max-width: 600px) {
+  main {
+    gap: 28px;
+  }
+  h1 {
+    font-size: 16vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .download {
+    transition: none;
+  }
+}
+
+/* A worn phosphor title: scanlines stay subtle; only narrow strips glitch. */
+h1 a {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  color: transparent;
+  background: repeating-linear-gradient(
+    0deg,
+    #f4f1de 0 2px,
+    #dce7e1 2px 3px,
+    #f4f1de 3px 5px
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow:
+    -1.5px 0 #56fce540,
+    1.5px 0 #ff519c50;
+}
+h1 a::before,
+h1 a::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  color: #79fff0;
+  text-shadow: -2px 0 #79fff0;
+  clip-path: inset(27% 0 61% 0);
+  animation: tape-slip 11s linear infinite;
+}
+h1 a::after {
+  color: #ff78ba;
+  text-shadow: 2px 0 #ff78ba;
+  clip-path: inset(65% 0 25% 0);
+  animation-delay: -3.7s;
+  animation-direction: reverse;
+}
+.download span {
+  text-shadow:
+    -0.5px 0 #007e7440,
+    0.5px 0 #8e175540;
+}
+@keyframes tape-slip {
+  0%,
+  77%,
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  77.2%,
+  78.1% {
+    opacity: 0.55;
+    transform: translateX(-3px);
+  }
+  78.2%,
+  79.1% {
+    opacity: 0.3;
+    transform: translateX(2px);
+  }
+  79.2% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+body[data-motion="paused"] h1 a::before,
+body[data-motion="paused"] h1 a::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  h1 a::before,
+  h1 a::after {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  h1 a {
+    color: LinkText;
+    background: none;
+    text-shadow: none;
+  }
+  h1 a::before,
+  h1 a::after {
+    display: none;
+  }
+}
+
+.sound {
+  right: max(76px, calc(env(safe-area-inset-right) + 56px));
+}
+.sound .audible,
+.sound[aria-pressed="true"] .silent {
+  display: none;
+}
+.sound[aria-pressed="true"] .audible {
+  display: block;
+}
+
+.download[aria-disabled="true"] {
+  cursor: default;
+  font-family: inherit;
+}
+
+.button-glitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.download[data-shader="ready"] span {
+  opacity: 0;
+}
+@media (forced-colors: active) {
+  .button-glitch {
+    display: none;
+  }
+  .download[data-shader="ready"] span {
+    opacity: 1;
+  }
+}
+.character-glitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.character.glitching .character-glitch {
+  opacity: 1;
+}
+.character.glitching model-viewer {
+  opacity: 0;
+  transition: none;
+}
+@media (forced-colors: active) {
+  .character-glitch {
+    display: none;
+  }
+  .character.glitching model-viewer {
+    opacity: 1;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+.purchase {
+  width: min(100%, 380px);
+  padding: 18px 22px;
+  border: 1px solid #a5ffe230;
+  border-radius: 16px;
+  background: #071b18dc;
+  backdrop-filter: blur(12px);
+  text-align: center;
+  cursor: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.purchase p {
+  margin: 0 0 10px;
+}
+.purchase a {
+  color: #ccf5e5;
+}
+.purchase button,
+.purchase input {
+  font: inherit;
+  border: 1px solid #a5ffe260;
+  border-radius: 7px;
+  background: #102f29;
+  color: inherit;
+  padding: 8px 12px;
+}
+.purchase button,
+summary {
+  cursor: pointer;
+}
+.purchase input {
+  width: 100%;
+  min-width: 0;
+}
+.purchase form {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  text-align: left;
+}
+.purchase details {
+  margin: 12px 0;
+}
+.purchase-note {
+  color: #b3c9c0;
+  font-size: 12px;
+}
+.receipt-download {
+  display: block;
+  padding: 12px;
+  border: 1px solid #a5ffe260;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+#receipt {
+  display: block;
+  margin-bottom: 8px;
+}
+#purchase-error {
+  color: #ffd6bb;
+}
+.download {
+  font-family: inherit;
+}
+.download:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+main {
+  padding-top: 160px;
+  padding-bottom: 90px;
+}
+@media (max-width: 600px) {
+  .download-detail {
+    font-size: 10px;
+    text-align: center;
+  }
+  main {
+    padding-top: 105px;
+  }
+}
+
+.account-controls {
+  margin: 12px auto 18px;
+  max-width: min(100%, 380px);
+  font: 14px/1.5 system-ui;
+}
+.account-controls p {
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.account-controls button {
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid #ffffff70;
+  border-radius: 24px;
+  color: #fff;
+  background: #10201be6;
+  font: inherit;
+  cursor: pointer;
+}
+.account-controls button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.account-controls button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+
+.account-controls p {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #071c16e8;
+}

@@ -1,0 +1,7 @@
+demucs>=4.0.0
+torch>=2.0.0
+onnx>=1.14.0
+onnxruntime>=1.16.0
+numpy
+museval
+soundfile

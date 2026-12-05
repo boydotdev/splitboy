@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#080f0e" />
+    <meta name="description" content="Download the SplitBoy desktop app." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/app-landing/style.css" />
+    <link rel="canonical" href="https://split.boy.dev/app" />
+    <title>SPLITBOY — for Mac</title>
+  </head>
+  <body>
+    <canvas id="forest" aria-hidden="true"></canvas>
+    <main>
+      <h1>
+        <a
+          href="/"
+          data-text="SPLITBOY"
+          aria-label="SplitBoy — open in your browser"
+          ><span class="initial"
+            >S<span class="character" aria-hidden="true"
+              ><img
+                src="/app-assets/character/mini-me.webp"
+                alt=""
+                width="500"
+                height="500" /><model-viewer
+                id="heading-boy"
+                alt=""
+                aria-hidden="true"
+                tabindex="-1"
+                animation-name="CHAR"
+                camera-orbit="-12deg 83deg 2.5m"
+                environment-image="neutral"
+                exposure="1.15"
+                shadow-intensity="0"
+                interaction-prompt="none"
+                loading="eager"
+                reveal="auto"
+                disable-tap
+                disable-zoom
+                disable-pan
+                ><div slot="progress-bar"></div></model-viewer></span></span
+          >PLITBOY</a
+        >
+      </h1>
+      <div class="account-controls">
+        <p id="account-status" role="status">Checking sign-in…</p>
+        <button id="google-signin" type="button" disabled>
+          Sign in with Google
+        </button>
+        <button id="google-signout" type="button" hidden>Sign out</button>
+      </div>
+      <button class="download" id="buy" type="button">
+        <span>Get Mac app · $15 USD</span>
+      </button>
+      <p class="download-detail">
+        One-time · Apple Silicon · macOS 14+ · v%APP_VERSION%
+      </p>
+      <section class="purchase" aria-label="Mac purchase">
+        <p id="purchase-status" role="status">Checking saved access…</p>
+        <a
+          id="installer"
+          class="receipt-download"
+          href="/downloads/splitboy-latest.pkg"
+          download
+          hidden
+          >Download for Mac</a
+        >
+        <p id="purchase-error" role="alert" hidden></p>
+        <button id="retry" type="button" hidden>Check access again</button>
+        <details id="restore">
+          <summary>Link an older purchase</summary>
+          <form id="restore-form">
+            <label for="receipt-input">Original receipt link</label>
+            <input
+              id="receipt-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button type="submit">Link purchase</button>
+          </form>
+        </details>
+        <details id="promo">
+          <summary>Have a promo code?</summary>
+          <label for="promo-input">Promo code</label>
+          <input
+            id="promo-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+          />
+          <p>Enter your code, then choose Get Mac app.</p>
+        </details>
+        <p class="purchase-note">Purchases belong to your Google account.</p>
+        <a class="browser-link" href="/">Open free browser app →</a>
+      </section>
+      <noscript
+        >Enable JavaScript to buy or restore your Mac download.</noscript
+      >
+    </main>
+    <button
+      class="motion"
+      type="button"
+      aria-label="Pause animation"
+      aria-pressed="false"
+      title="Pause animation"
+      hidden
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="pause" d="M8 5v14M16 5v14" />
+        <path class="play" d="m8 5 11 7-11 7Z" />
+      </svg>
+    </button>
+    <button
+      class="sound"
+      type="button"
+      aria-label="Play background music"
+      aria-pressed="false"
+      title="Play background music"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m11 5-6 4H2v6h3l6 4z" />
+        <g class="audible">
+          <path
+            d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"
+          />
+        </g>
+        <g class="silent"><path d="m17 9 5 6m0-6-5 6" /></g>
+      </svg>
+    </button>
+    <script type="module" src="/src/app-landing/main.ts"></script>
+  </body>
+</html>

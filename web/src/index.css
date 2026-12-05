@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    min-width: 320px;
+    background:
+      radial-gradient(circle at 50% -12rem, rgba(190, 242, 100, 0.07), transparent 28rem),
+      #09090b;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes migration-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(8deg); }
+}
+
+@keyframes migration-pulse {
+  0%, 100% { opacity: .45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.migration-shell {
+  --acid: #bef264;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  padding: 32px 18px;
+  background:
+    linear-gradient(rgba(190, 242, 100, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 242, 100, .035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 20%, rgba(190, 242, 100, .12), transparent 31rem),
+    #09090b;
+  background-size: 38px 38px, 38px 38px, auto, auto;
+  color: #f4f4f5;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+.migration-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.018) 3px 4px);
+  mix-blend-mode: screen;
+}
+
+.migration-card {
+  width: min(680px, 100%);
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 6vw, 64px);
+  border: 1px solid rgba(190, 242, 100, .28);
+  border-radius: 2px;
+  background: rgba(9, 9, 11, .92);
+  box-shadow: 0 32px 100px rgba(0,0,0,.55), inset 0 1px rgba(255,255,255,.04);
+}
+
+.migration-card::before,
+.migration-card::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--acid);
+}
+
+.migration-card::before { top: -1px; left: -1px; border-top: 3px solid; border-left: 3px solid; }
+.migration-card::after { right: -1px; bottom: -1px; border-right: 3px solid; border-bottom: 3px solid; }
+
+.migration-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.migration-wordmark i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 22px var(--acid);
+  animation: migration-pulse 2.4s ease-in-out infinite;
+}
+
+.migration-wordmark span { margin-left: auto; color: var(--acid); font-size: 10px; }
+.migration-kicker { margin: 54px 0 12px; color: var(--acid); font-size: 11px; letter-spacing: .12em; }
+
+.migration-card h1 {
+  max-width: 580px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(46px, 9vw, 82px);
+  font-weight: 400;
+  line-height: .93;
+  letter-spacing: -.055em;
+}
+
+.migration-intro {
+  max-width: 540px;
+  margin: 26px 0 0;
+  color: #a1a1aa;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.migration-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-top: 32px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.migration-ledger div { min-width: 0; padding: 15px 12px; background: #0f0f12; }
+.migration-ledger strong { display: block; color: var(--acid); font-size: 18px; }
+.migration-ledger span { display: block; margin-top: 4px; color: #71717a; font-size: 8px; line-height: 1.4; text-transform: uppercase; letter-spacing: .08em; }
+
+.migration-status {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(255,255,255,.12);
+}
+
+.migration-status span { color: var(--acid); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.migration-status p { margin: 0; color: #d4d4d8; font-size: 11px; line-height: 1.55; }
+.migration-progress { height: 2px; margin-top: 16px; background: #27272a; overflow: hidden; }
+.migration-progress i { display: block; height: 100%; background: var(--acid); box-shadow: 0 0 12px var(--acid); transition: width .2s ease; }
+
+.migration-card button {
+  width: 100%;
+  margin-top: 26px;
+  padding: 17px 19px;
+  display: flex;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 1px;
+  background: var(--acid);
+  color: #10120c;
+  cursor: pointer;
+  font: 800 12px/1 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.migration-card button:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(190,242,100,.16); }
+.migration-card button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.migration-footnote { margin: 18px 0 0; color: #52525b; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+
+.migration-orbit { position: absolute; inset: 0; pointer-events: none; }
+.migration-orbit span { position: absolute; display: block; border: 1px solid rgba(190,242,100,.2); animation: migration-drift 8s ease-in-out infinite; }
+.migration-orbit span:nth-child(1) { width: 80px; height: 80px; top: 7%; left: 8%; transform: rotate(12deg); }
+.migration-orbit span:nth-child(2) { width: 36px; height: 36px; right: 11%; top: 18%; border-radius: 50%; animation-delay: -3s; }
+.migration-orbit span:nth-child(3) { width: 120px; height: 20px; right: 5%; bottom: 8%; transform: rotate(-14deg); animation-delay: -5s; }
+
+@media (max-width: 600px) {
+  .migration-shell { place-items: start center; padding-top: 18px; }
+  .migration-card { padding: 28px 22px 30px; }
+  .migration-kicker { margin-top: 44px; }
+  .migration-ledger { grid-template-columns: repeat(2, 1fr); }
+  .migration-card h1 { font-size: clamp(44px, 16vw, 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .migration-orbit span,
+  .migration-wordmark i { animation: none; }
+  .migration-card button,
+  .migration-progress i { transition: none; }
+}
+
+/* The Mac download draws attention once when the header mounts. */
+.mac-download-link { display: grid; place-items: center; min-width: 36px; min-height: 36px; color: #a3b8a1; border-radius: 10px; }
+.mac-download-link:hover { color: #bef264; background: #ffffff0a; }
+.mac-download-link:focus-visible { outline: 2px solid #bef264; outline-offset: 3px; }
+.mac-download-link svg { animation: mac-download-arrival 1.8s .5s both; }
+@keyframes mac-download-arrival {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-5px) rotate(-12deg); color: #86efac; }
+  42% { transform: translateY(-3px) rotate(12deg); color: #67e8f9; }
+  60% { transform: translateY(0) rotate(-7deg); color: #f9a8d4; }
+  78% { transform: rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .mac-download-link svg { animation: none; } }

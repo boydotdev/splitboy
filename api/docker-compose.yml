@@ -1,0 +1,7 @@
+services:
+  youtube-api:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - CORS_ORIGIN=${CORS_ORIGIN:-}

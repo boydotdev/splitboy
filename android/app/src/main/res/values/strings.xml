@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Splitboy</string>
+    <string name="quick_widget_description">Start a two- or four-stem split</string>
+    <string name="recent_widget_description">Recent locally saved Splitboy results</string>
+</resources>

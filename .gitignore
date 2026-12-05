@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.onnx
+!models/.gitkeep
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.vite/
+test-results/
+playwright-report/
+
+# Runtime library data (SQLite DB + FLAC stems) — lives on the NAS, not in git
+api/data/
+
+# Exact signed Mac downloads are staged from the release host, never Git.
+web/public/downloads/splitboy-latest.pkg
+web/public/downloads/splitboy-latest.pkg.sha256
+web/public/downloads/splitboy-mac.json
+web/public/update/macos.json
+
+# Incremental compiler state is generated per checkout.
+*.tsbuildinfo

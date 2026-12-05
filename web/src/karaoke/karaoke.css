@@ -1,0 +1,438 @@
+/*
+ * Karaoke Boy — late-night stage language.
+ *
+ * Loaded only with the lazily imported karaoke chunk, so none of this ships
+ * to the Splitboy root app. Near-black tungsten room, one warm electric
+ * accent, condensed headline voice, precise (never bouncy) motion. All
+ * animation collapses under prefers-reduced-motion.
+ */
+
+.kb-root {
+  --kb-black: #0b0709;
+  --kb-panel: rgba(255, 214, 170, 0.035);
+  --kb-line: rgba(255, 214, 170, 0.11);
+  --kb-ember: #ff9138;
+  --kb-ember-hot: #ffc987;
+  --kb-ember-dim: rgba(255, 145, 56, 0.14);
+  --kb-ink: #f7f1ea;
+  --kb-dim: #a89d94;
+  --kb-faint: #6b625c;
+  --kb-danger: #ff5d5d;
+  --kb-display: "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed",
+    "sans-serif-condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--kb-ink);
+  background:
+    radial-gradient(115% 55% at 50% -6%, rgba(255, 145, 56, 0.13), transparent 62%),
+    radial-gradient(70% 40% at 85% 108%, rgba(255, 84, 40, 0.06), transparent 70%),
+    var(--kb-black);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Faint film grain so the black reads as a room, not a void. */
+.kb-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.kb-root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- type voices ---------- */
+
+.kb-display {
+  font-family: var(--kb-display);
+  font-weight: 800;
+  font-stretch: condensed;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+.kb-kicker {
+  font-family: var(--kb-display);
+  font-weight: 700;
+  font-stretch: condensed;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 11px;
+  color: var(--kb-ember);
+}
+
+.kb-hero-title {
+  font-size: clamp(58px, 16vw, 128px);
+  color: var(--kb-ink);
+  text-shadow:
+    0 0 18px rgba(255, 145, 56, 0.22),
+    0 0 70px rgba(255, 145, 56, 0.14);
+}
+
+.kb-hero-title em {
+  font-style: italic;
+  color: var(--kb-ember);
+}
+
+/* ---------- live dot ---------- */
+
+.kb-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kb-ember);
+  box-shadow: 0 0 14px var(--kb-ember);
+  animation: kb-hum 2.8s ease-in-out infinite;
+}
+
+@keyframes kb-hum {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ---------- controls ---------- */
+
+.kb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: var(--kb-display);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease,
+    border-color 0.16s ease, color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kb-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kb-btn-primary {
+  background: var(--kb-ember);
+  color: #1d1006;
+  box-shadow: 0 6px 30px rgba(255, 145, 56, 0.24);
+}
+
+.kb-btn-primary:hover:not(:disabled) {
+  background: var(--kb-ember-hot);
+  transform: translateY(-1px);
+}
+
+.kb-btn-ghost {
+  background: var(--kb-panel);
+  border-color: var(--kb-line);
+  color: var(--kb-dim);
+}
+
+.kb-btn-ghost:hover:not(:disabled) {
+  border-color: rgba(255, 145, 56, 0.4);
+  color: var(--kb-ink);
+}
+
+.kb-btn-danger {
+  background: transparent;
+  border-color: rgba(255, 93, 93, 0.3);
+  color: var(--kb-danger);
+}
+
+.kb-btn-danger:hover:not(:disabled) {
+  background: rgba(255, 93, 93, 0.1);
+}
+
+.kb-root :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--kb-ember-hot);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* The file-picker input is visually hidden; surface its focus on the label. */
+.kb-root label:has(> input:focus-visible) {
+  outline: 2px solid var(--kb-ember-hot);
+  outline-offset: 3px;
+}
+
+.kb-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--kb-line);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--kb-ink);
+  font-size: 14px;
+}
+
+.kb-input::placeholder {
+  color: var(--kb-faint);
+}
+
+.kb-input:focus {
+  border-color: rgba(255, 145, 56, 0.55);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 145, 56, 0.12);
+}
+
+.kb-range {
+  accent-color: var(--kb-ember);
+  height: 28px;
+}
+
+.kb-panel {
+  border: 1px solid var(--kb-line);
+  border-radius: 16px;
+  background: var(--kb-panel);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- prepare marquee ---------- */
+
+.kb-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 214, 170, 0.1);
+  overflow: hidden;
+}
+
+.kb-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--kb-ember), var(--kb-ember-hot));
+  box-shadow: 0 0 16px rgba(255, 145, 56, 0.55);
+  transition: width 0.25s ease-out;
+}
+
+.kb-phase-done { color: var(--kb-ember); }
+.kb-phase-current { color: var(--kb-ink); }
+.kb-phase-pending { color: var(--kb-faint); }
+
+/* ---------- performance stage ---------- */
+
+/* The stage view pins to the viewport so the lyric list scrolls internally. */
+.kb-root--stage {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.kb-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Spotlight cone falling on the current line region. */
+.kb-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    58% 34% at 50% 42%,
+    rgba(255, 178, 102, 0.09),
+    transparent 75%
+  );
+}
+
+.kb-lyrics {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 38vh 20px 46vh;
+  list-style: none;
+  margin: 0;
+  -webkit-mask-image: linear-gradient(transparent 2%, black 18%, black 78%, transparent 97%);
+  mask-image: linear-gradient(transparent 2%, black 18%, black 78%, transparent 97%);
+}
+
+.kb-lyrics::-webkit-scrollbar { display: none; }
+
+.kb-lyric-line {
+  margin: 0 auto;
+  max-width: 620px;
+  padding: 10px 6px;
+  text-align: center;
+  font-family: var(--kb-display);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: clamp(24px, 6.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--kb-faint);
+  cursor: pointer;
+  border-radius: 12px;
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.kb-lyric-line[aria-current="true"] {
+  color: var(--kb-ink);
+  transform: scale(1.03);
+  text-shadow: 0 0 26px rgba(255, 145, 56, 0.18);
+}
+
+.kb-lyric-line:hover { color: var(--kb-dim); }
+.kb-lyric-line[aria-current="true"]:hover { color: var(--kb-ink); }
+
+/* Word states. Sung words are never marked by color alone: they also carry
+ * an underline so the highlight survives monochrome rendering. */
+.kb-word {
+  display: inline-block;
+  white-space: pre;
+  margin-inline-end: 0.26em;
+  text-decoration-color: transparent;
+}
+
+.kb-word:last-child { margin-inline-end: 0; }
+
+/* Fullscreen stage keeps the room's blackness behind it. */
+.kb-stage:fullscreen {
+  background:
+    radial-gradient(115% 55% at 50% -6%, rgba(255, 145, 56, 0.13), transparent 62%),
+    var(--kb-black);
+}
+
+.kb-lyric-line[aria-current="true"] .kb-word[data-sung="true"] {
+  color: var(--kb-ember-hot);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+  text-decoration-color: var(--kb-ember);
+}
+
+/* The word being sung right now: a precise left-to-right gradient fill
+ * driven by the rAF loop through --kb-fill. */
+.kb-lyric-line[aria-current="true"] .kb-word[data-active="true"] {
+  --kb-fill: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--kb-ember-hot) var(--kb-fill),
+    rgba(247, 241, 234, 0.92) var(--kb-fill)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kb-leadin {
+  font-size: clamp(18px, 4vw, 26px);
+  letter-spacing: 0.5em;
+  color: var(--kb-faint);
+}
+
+.kb-leadin[aria-current="true"] { color: var(--kb-ember); }
+
+/* ---------- bottom control bar ---------- */
+
+.kb-controlbar {
+  border-top: 1px solid var(--kb-line);
+  background: rgba(11, 7, 9, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+
+.kb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--kb-line);
+  background: var(--kb-panel);
+  color: var(--kb-dim);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.kb-icon-btn:hover:not(:disabled) { color: var(--kb-ink); border-color: rgba(255, 145, 56, 0.4); }
+.kb-icon-btn[aria-pressed="true"] { color: var(--kb-ember); border-color: rgba(255, 145, 56, 0.5); background: var(--kb-ember-dim); }
+.kb-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.kb-play-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kb-ember);
+  color: #1d1006;
+  cursor: pointer;
+  box-shadow: 0 4px 26px rgba(255, 145, 56, 0.35);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.kb-play-btn:hover { background: var(--kb-ember-hot); transform: scale(1.04); }
+
+/* ---------- utility ---------- */
+
+.kb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kb-fade-up {
+  animation: kb-fade-up 0.5s ease both;
+}
+
+@keyframes kb-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-live-dot,
+  .kb-fade-up {
+    animation: none;
+  }
+
+  .kb-root * {
+    transition-duration: 0.01ms !important;
+  }
+
+  .kb-lyrics {
+    scroll-behavior: auto;
+  }
+
+  .kb-lyric-line[aria-current="true"] {
+    transform: none;
+  }
+
+  /* No per-word gradient sweep: whole-line + per-word class highlight only. */
+  .kb-lyric-line[aria-current="true"] .kb-word[data-active="true"] {
+    background: none;
+    color: var(--kb-ember-hot);
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+}

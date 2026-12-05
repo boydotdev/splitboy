@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Splitboy split paths</title>
+  <rect width="64" height="64" rx="12" fill="#09090b"/>
+  <path fill="none" stroke="#bef264" stroke-linecap="square" stroke-linejoin="miter" stroke-width="7" d="M10 32h18l17-17"/>
+  <path fill="none" stroke="#bef264" stroke-linecap="square" stroke-linejoin="miter" stroke-width="7" d="m28 32 17 17"/>
+  <path fill="none" stroke="#bef264" stroke-linecap="square" stroke-width="7" d="M37 15h9v9M37 49h9v-9"/>
+</svg>

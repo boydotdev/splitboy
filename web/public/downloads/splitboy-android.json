@@ -1,0 +1,11 @@
+{
+  "applicationId": "com.willcmcc.splitboy",
+  "versionName": "1.1.2",
+  "versionCode": 4,
+  "minSdk": 28,
+  "targetSdk": 36,
+  "sizeBytes": 335157,
+  "sha256": "1124cbef53622e34ddc58543b4cb7667030a257a6f7625589ac48beaab75df37",
+  "signingCertificateSha256": "320ea47e4fa856988b23ff23b63f1032ca56897fd1dcc3812650c2676059b96f",
+  "download": "/downloads/Splitboy.apk"
+}
