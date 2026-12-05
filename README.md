@@ -1,97 +1,64 @@
-# Splitboy
+<h1 align="center">Splitboy</h1>
+<p align="center"><strong>Separate a song into stems right in your browser.</strong></p>
 
-Client-side music stem separation using [Demucs](https://github.com/facebookresearch/demucs) HTDemucs v4 running in the browser via ONNX Runtime Web — plus an optional FastAPI backend and Android wrapper.
+<p align="center">
+  <a href="https://split.boy.dev"><img src="https://img.shields.io/badge/Live-split.boy.dev-a3cc59?style=flat-square" alt="Open Splitboy"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-24292f?style=flat-square" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Stack-React%20%2B%20ONNX%20Runtime-24292f?style=flat-square" alt="React + ONNX Runtime">
+</p>
 
-Live at **[https://split.boy.dev](https://split.boy.dev)**. Part of the [boy.dev](https://boy.dev) suite.
+<a href="docs/screenshots/four-stem-workbench.png"><img src="docs/screenshots/four-stem-workbench.png" alt="Splitboy showing the four waveform results of separating a local track into drums, bass, vocals and other" width="100%"></a>
 
-Separates any song into 4 stems (**drums**, **bass**, **vocals**, and **other**) with chunked multithreaded WASM inference and IndexedDB model caching.
+## Showcase
 
-## Layout
+<p align="center">
+  <a href="docs/screenshots/vocal-split-mobile.png"><img src="docs/screenshots/vocal-split-mobile.png" alt="Splitboy on a phone playing the instrumental from a saved vocal and instrumental split" width="300"></a>
+  <br><sub>A two-stem split on a phone, with the instrumental playing.</sub>
+</p>
 
-```
-web/             Browser application (React + TypeScript + Vite + ONNX Runtime Web)
-api/             Optional FastAPI server for cross-app audio handoff and model serving
-export/          Python scripts to export and validate HTDemucs -> ONNX
-android/         Android WebView wrapper project
-models/          Generated ONNX models (gitignored)
-```
+## Separate and audition
 
-## Features
+- **Two or four stems.** Choose vocals and instrumental for a backing track, or split into drums, bass, vocals and other for remixing.
+- **Batch local files.** Add browser-decodable audio files and queue more while separation runs. Preview each saved stem with a waveform, seek control and independent volume.
+- **Reuse the results.** Download an individual WAV or the full ZIP, send stems to [Chop Boy](https://chop.boy.dev) through the courier, or open a two-stem result in Karaoke Boy.
 
-- **4-Stem Separation** — Splits MP3, WAV, FLAC, OGG, AAC, and M4A tracks into drums, bass, vocals, and other.
-- **Local Browser Inference** — Runs HTDemucs in a multithreaded WebAssembly worker using ONNX Runtime Web with 7.8s overlapping chunks and triangular overlap-add blending.
-- **Model Caching** — Caches the quantized ONNX model in IndexedDB after first load.
-- **Cross-App Handoff** — Send separated stems directly to [Chop Boy](https://chop.boy.dev) via the optional `/api/handoff` courier.
+## Audio and export
 
-## Quick Start
+Web Audio decodes imported files. The HTDemucs worker runs ONNX Runtime Web over overlapping 7.8-second chunks and blends the outputs. The model and split results are cached in IndexedDB. Local file separation runs on the device. YouTube imports and the Chop Boy courier use separate server endpoints.
 
-### 1. Export the ONNX model
+## Local development
 
-```bash
-cd export
-pip install -r requirements.txt
-python export_onnx.py --model htdemucs --output ../models/htdemucs.onnx
-```
+Use Node.js 24 LTS and Python 3.12. Export the repository's HTDemucs model once from the repository root:
 
-Optionally validate export quality:
-
-```bash
-python validate_onnx.py --model htdemucs --onnx ../models/htdemucs.onnx
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r export/requirements.txt 'torch==2.5.1'
+python export/export_onnx.py --model htdemucs --no-fp16 --output models/htdemucs.onnx
 ```
 
-### 2. Run the web app
+In one terminal, run the FastAPI model endpoint on port 8787. Vite proxies `/api` to this port in development.
 
-```bash
+```sh
+. .venv/bin/activate
+python -m pip install -r api/requirements.txt
+SPLITBOY_DATA_DIR="$PWD" python -m uvicorn --app-dir api main:app --port 8787
+```
+
+In another terminal:
+
+```sh
 cd web
-npm install
-# Copy the exported ONNX model into public/
-cp ../models/htdemucs.fp16.onnx public/htdemucs.onnx
+npm ci
 npm run dev
-```
-
-Open `http://localhost:5173` and drop an audio file.
-
-### 3. Build for production
-
-```bash
-cd web
 npm run build
+npm test
 ```
 
-Production deployments require `SharedArrayBuffer` headers for multithreaded WASM:
+The production bundle is `web/dist/`. Serve `/api/model/htdemucs.onnx` on the same origin and include the matching ONNX Runtime Web `ort-wasm-simd-threaded*.mjs` files from `web/node_modules/onnxruntime-web/dist/` next to the WASM files. Set `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` for multithreaded WASM. The UI lives in `web/`, the API in `api/`, the model exporter in `export/` and the Android wrapper in `android/`.
 
-```
-Cross-Origin-Opener-Policy: same-origin
-Cross-Origin-Embedder-Policy: require-corp
-```
-
-### 4. Optional API server
-
-```bash
-cd api
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8787
-```
-
-## Browser Support
-
-| Browser | Backend | Status |
-|---------|---------|--------|
-| Chrome / Edge | Multithreaded WASM | Recommended |
-| Firefox | Multithreaded WASM | Supported |
-| Safari 18+ | WASM | Supported (more memory-constrained on long tracks) |
-
-## Technical Notes
-
-- **STFT / ISTFT for ONNX**: Complex `torch.stft`/`torch.istft` operations are rewritten as real-valued 1-D convolutions with precomputed Hann-windowed DFT/IDFT basis kernels (<0.01 dB SDR difference).
-- **Chunked Processing**: Overlapping segments with triangular blending and symmetric boundary padding keep browser memory bounded.
-
-## Credits
-
-- [Demucs](https://github.com/facebookresearch/demucs) by Meta Research
-- [ONNX Runtime Web](https://onnxruntime.ai/) by Microsoft
-- ONNX export approach based on [sevagh/demucs.onnx](https://github.com/sevagh/demucs.onnx) and [Mixxx GSOC 2025](https://mixxx.org/news/2025-10-27-gsoc2025-demucs-to-onnx-dhunstack/)
+Separation uses [Demucs](https://github.com/facebookresearch/demucs) from Meta Research and [ONNX Runtime Web](https://onnxruntime.ai/) from Microsoft.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Part of the [boy.dev](https://boy.dev) music and audio suite.
